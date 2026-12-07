@@ -2,8 +2,6 @@ import { useState } from "react";
 import "./SignUpSheet.css";
 
 export default function SignUpSheet({
-  isOpen = true,
-  onClose,
   onSubmit,
   onSocialAuth,
   onSwitchToSignIn,
@@ -33,6 +31,11 @@ export default function SignUpSheet({
   function handleSubmit(event) {
     event.preventDefault();
 
+    if (formData.password.length < 8) {
+      setErrorMessage("Password must be at least 8 characters long.");
+      return;
+    }
+
     if (formData.password !== formData.confirmPassword) {
       setErrorMessage("Passwords do not match.");
       return;
@@ -49,25 +52,19 @@ export default function SignUpSheet({
     }
   }
 
-  function handleBackdropClick(event) {
-    if (event.target === event.currentTarget && onClose) {
-      onClose();
-    }
-  }
+  const passwordsMatch =
+    formData.password.length > 0 &&
+    formData.password === formData.confirmPassword;
 
   return (
-    <div
-      className={`sheet-backdrop ${isOpen ? "open" : ""}`}
-      onClick={handleBackdropClick}
-      aria-hidden={!isOpen}
-    >
-      <div
-        className="signup-sheet"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Sign Up"
-      >
-        <h2 className="signup-title">Sign Up</h2>
+    <main className="signup-page">
+      <section className="signup-container" aria-label="Sign Up">
+        <header className="signup-header">
+          <h1 className="signup-title">Sign Up</h1>
+          <p className="signup-subtitle">
+            Create your FlatmateNG account to get started
+          </p>
+        </header>
 
         <form className="signup-form" onSubmit={handleSubmit}>
           <div className="input-group">
@@ -106,7 +103,7 @@ export default function SignUpSheet({
             </div>
           </div>
 
-          <div class="input-group">
+          <div className="input-group">
             <label htmlFor="phone">Phone</label>
             <div className="input-wrapper">
               <input
@@ -126,7 +123,7 @@ export default function SignUpSheet({
 
           <div className="input-group">
             <label htmlFor="password">Password</label>
-            <div className="input-wrapper active-field">
+            <div className="input-wrapper">
               <input
                 id="password"
                 name="password"
@@ -144,7 +141,7 @@ export default function SignUpSheet({
 
           <div className="input-group">
             <label htmlFor="confirmPassword">Confirm Password</label>
-            <div className="input-wrapper active-field">
+            <div className="input-wrapper">
               <input
                 id="confirmPassword"
                 name="confirmPassword"
@@ -158,6 +155,9 @@ export default function SignUpSheet({
                 🔒
               </span>
             </div>
+            {passwordsMatch && (
+              <p className="password-match">Passwords match</p>
+            )}
           </div>
 
           {errorMessage && (
@@ -225,7 +225,7 @@ export default function SignUpSheet({
             Sign In
           </a>
         </p>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }
