@@ -1,10 +1,14 @@
 import { useState } from "react";
 import "./SignUpSheet.css";
 
-export default function SignUpSheet({
+function SignUpSheet({
+  isOpen = true,
+  onClose,
   onSubmit,
   onSocialAuth,
   onSwitchToSignIn,
+  onOpenTerms,
+  onOpenPrivacy,
 }) {
   const [formData, setFormData] = useState({
     fullName: "",
@@ -12,159 +16,138 @@ export default function SignUpSheet({
     phone: "",
     password: "",
     confirmPassword: "",
-    acceptedTerms: true,
+    acceptedTerms: false,
   });
 
-  const [errorMessage, setErrorMessage] = useState("");
+  const [error, setError] = useState("");
 
-  function handleChange(event) {
-    const { name, type, value, checked } = event.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: type === "checkbox" ? checked : value,
-    }));
-    if (errorMessage) {
-      setErrorMessage("");
-    }
-  }
-
-  function handleSubmit(event) {
-    event.preventDefault();
-
-    if (formData.password.length < 8) {
-      setErrorMessage("Password must be at least 8 characters long.");
-      return;
-    }
-
-    if (formData.password !== formData.confirmPassword) {
-      setErrorMessage("Passwords do not match.");
-      return;
-    }
-
-    if (!formData.acceptedTerms) {
-      setErrorMessage("Please accept the Terms and Conditions to continue.");
-      return;
-    }
-
-    setErrorMessage("");
-    if (onSubmit) {
-      onSubmit(formData);
-    }
-  }
+  if (!isOpen) return null;
 
   const passwordsMatch =
     formData.password.length > 0 &&
     formData.password === formData.confirmPassword;
 
+  function handleChange(e) {
+    const { name, value, type, checked } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? checked : value,
+    }));
+    if (error) setError("");
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    if (!formData.fullName.trim() || !formData.email.trim()) {
+      setError("Please fill in your full name and email.");
+      return;
+    }
+
+    if (formData.password.length < 6) {
+      setError("Password must be at least 6 characters long.");
+      return;
+    }
+
+    if (formData.password !== formData.confirmPassword) {
+      setError("Passwords do not match.");
+      return;
+    }
+
+    if (!formData.acceptedTerms) {
+      setError("Please accept the Terms and Conditions to continue.");
+      return;
+    }
+
+    setError("");
+    if (onSubmit) {
+      onSubmit(formData);
+    }
+  }
+
   return (
-    <main className="signup-page">
-      <section className="signup-container" aria-label="Sign Up">
-        <header className="signup-header">
-          <h1 className="signup-title">Sign Up</h1>
-          <p className="signup-subtitle">
-            Create your FlatmateNG account to get started
-          </p>
-        </header>
+    <div
+      className="sheet-backdrop"
+      onClick={() => {
+        if (onClose) onClose();
+      }}
+    >
+      <div
+        className="sheet-container"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="signup-heading"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <h1 id="signup-heading" className="sheet-title">
+          Sign Up
+        </h1>
 
-        <form className="signup-form" onSubmit={handleSubmit}>
-          <div className="input-group">
+        {error && <p className="sheet-error">{error}</p>}
+
+        <form className="sheet-form" onSubmit={handleSubmit} noValidate>
+          <div className="field-group">
             <label htmlFor="fullName">Full name</label>
-            <div className="input-wrapper">
-              <input
-                id="fullName"
-                name="fullName"
-                type="text"
-                placeholder="Tunde Adebanjo"
-                value={formData.fullName}
-                onChange={handleChange}
-                required
-              />
-              <span className="input-icon" aria-hidden="true">
-                👤
-              </span>
-            </div>
+            <input
+              id="fullName"
+              name="fullName"
+              type="text"
+              placeholder="Enter your full name"
+              value={formData.fullName}
+              onChange={handleChange}
+            />
           </div>
 
-          <div className="input-group">
+          <div className="field-group">
             <label htmlFor="email">Email</label>
-            <div className="input-wrapper">
-              <input
-                id="email"
-                name="email"
-                type="email"
-                placeholder="TundeAdebanjo@gmail.com"
-                value={formData.email}
-                onChange={handleChange}
-                required
-              />
-              <span className="input-icon" aria-hidden="true">
-                ✉️
-              </span>
-            </div>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="Enter your email"
+              value={formData.email}
+              onChange={handleChange}
+            />
           </div>
 
-          <div className="input-group">
+          <div className="field-group">
             <label htmlFor="phone">Phone</label>
-            <div className="input-wrapper">
-              <input
-                id="phone"
-                name="phone"
-                type="tel"
-                placeholder="0810 222 3344"
-                value={formData.phone}
-                onChange={handleChange}
-                required
-              />
-              <span className="input-icon" aria-hidden="true">
-                📞
-              </span>
-            </div>
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              placeholder="Enter your phone number"
+              value={formData.phone}
+              onChange={handleChange}
+            />
           </div>
 
-          <div className="input-group">
+          <div className="field-group">
             <label htmlFor="password">Password</label>
-            <div className="input-wrapper">
-              <input
-                id="password"
-                name="password"
-                type="password"
-                placeholder="••••••••••••"
-                value={formData.password}
-                onChange={handleChange}
-                required
-              />
-              <span className="input-icon" aria-hidden="true">
-                🔒
-              </span>
-            </div>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              placeholder="Create password"
+              value={formData.password}
+              onChange={handleChange}
+            />
           </div>
 
-          <div className="input-group">
+          <div className="field-group">
             <label htmlFor="confirmPassword">Confirm Password</label>
-            <div className="input-wrapper">
-              <input
-                id="confirmPassword"
-                name="confirmPassword"
-                type="password"
-                placeholder="••••••••••••"
-                value={formData.confirmPassword}
-                onChange={handleChange}
-                required
-              />
-              <span className="input-icon" aria-hidden="true">
-                🔒
-              </span>
-            </div>
+            <input
+              id="confirmPassword"
+              name="confirmPassword"
+              type="password"
+              placeholder="Confirm password"
+              value={formData.confirmPassword}
+              onChange={handleChange}
+            />
             {passwordsMatch && (
-              <p className="password-match">Passwords match</p>
+              <span className="password-match">✓ Password match!</span>
             )}
           </div>
-
-          {errorMessage && (
-            <p className="error-message" role="alert">
-              {errorMessage}
-            </p>
-          )}
 
           <label className="terms-row">
             <input
@@ -174,8 +157,22 @@ export default function SignUpSheet({
               onChange={handleChange}
             />
             <span>
-              Accept <a href="#terms">Terms</a> and{" "}
-              <a href="#conditions">Conditions</a>
+              Accept{" "}
+              <button
+                type="button"
+                className="inline-link"
+                onClick={() => onOpenTerms && onOpenTerms()}
+              >
+                Terms
+              </button>{" "}
+              and{" "}
+              <button
+                type="button"
+                className="inline-link"
+                onClick={() => onOpenPrivacy && onOpenPrivacy()}
+              >
+                Conditions
+              </button>
             </span>
           </label>
 
@@ -184,48 +181,42 @@ export default function SignUpSheet({
           </button>
         </form>
 
-        <div className="social-section">
-          <p className="social-label">Or continue with</p>
-          <div className="social-icons">
-            <button
-              type="button"
-              aria-label="Continue with Google"
-              onClick={() => onSocialAuth && onSocialAuth("google")}
-            >
-              G
-            </button>
-            <button
-              type="button"
-              aria-label="Continue with Apple"
-              onClick={() => onSocialAuth && onSocialAuth("apple")}
-            >
-              Apple
-            </button>
-            <button
-              type="button"
-              aria-label="Continue with Facebook"
-              onClick={() => onSocialAuth && onSocialAuth("facebook")}
-            >
-              f
-            </button>
-          </div>
+        <div className="social-divider">
+          <span>Or continue with</span>
+        </div>
+
+        <div className="social-icons">
+          <button
+            type="button"
+            className="social-icon-btn google-btn"
+            aria-label="Continue with Google"
+            onClick={() => onSocialAuth && onSocialAuth("google")}
+          >
+            G
+          </button>
+          <button
+            type="button"
+            className="social-icon-btn facebook-btn"
+            aria-label="Continue with Facebook"
+            onClick={() => onSocialAuth && onSocialAuth("facebook")}
+          >
+            f
+          </button>
         </div>
 
         <p className="signin-footer">
           Already have an account?{" "}
-          <a
-            href="#signin"
-            onClick={(event) => {
-              if (onSwitchToSignIn) {
-                event.preventDefault();
-                onSwitchToSignIn();
-              }
-            }}
+          <button
+            type="button"
+            className="signin-link"
+            onClick={() => onSwitchToSignIn && onSwitchToSignIn()}
           >
             Sign In
-          </a>
+          </button>
         </p>
-      </section>
-    </main>
+      </div>
+    </div>
   );
 }
+
+export default SignUpSheet;
