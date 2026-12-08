@@ -1,5 +1,4 @@
 import { useState } from "react";
-import "./SignUpSheet.css";
 
 export default function SignUpSheet({
   isOpen = true,
@@ -14,7 +13,7 @@ export default function SignUpSheet({
     phone: "",
     password: "",
     confirmPassword: "",
-    acceptedTerms: true,
+    acceptedTerms: false,
   });
 
   const [errorMessage, setErrorMessage] = useState("");
@@ -106,7 +105,7 @@ export default function SignUpSheet({
             </div>
           </div>
 
-          <div class="input-group">
+          <div className="input-group">
             <label htmlFor="phone">Phone</label>
             <div className="input-wrapper">
               <input
