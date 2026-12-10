@@ -7,6 +7,9 @@ import SignUpSheet from "../pages/SignUpSheet";
 import SignIn from "../pages/signIn";
 import ForgotPassword from "../pages/forgetPassword";
 import OTP from "../pages/OTP";
+import InterestsPage from "../pages/InterestsPage";
+import NotificationsPage from "../pages/NotificationsPage";
+import ReportUserFlow from "../components/ReportUserFlow";
 
 function RoutePages() {
   const navigate = useNavigate();
@@ -56,6 +59,18 @@ function RoutePages() {
       <Route
         path="/forgot-password"
         element={<ForgotPassword onBack={() => navigate("/signin")} />}
+      />
+      <Route
+        path="/interests"
+        element={<InterestsPage onBack={() => navigate(-1)} />}
+      />
+      <Route
+        path="/notifications"
+        element={<NotificationsPage onBack={() => navigate(-1)} />}
+      />
+      <Route
+        path="/report-user"
+        element={<ReportUserFlow onBack={() => navigate(-1)} onClose={() => navigate(-1)} />}
       />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
