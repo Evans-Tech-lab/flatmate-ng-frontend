@@ -3,7 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate, useNavigate } from "react-route
 import SplashScreen from "../pages/splashScreen";
 import Onboarding from "../pages/onboarding";
 import Choice from "../pages/Choice";
-import SignUpSheet from "../pages/SignUpSheet";
+import SignUpSheet from "../components/SignUpSheet";
 import SignIn from "../pages/signIn";
 import ForgotPassword from "../pages/forgetPassword";
 import OTP from "../pages/OTP";
@@ -13,6 +13,11 @@ import ReportUserFlow from "../components/ReportUserFlow";
 
 function RoutePages() {
   const navigate = useNavigate();
+
+  const handleSocialAuth = (provider) => {
+    console.log(`Continuing with ${provider}...`);
+    navigate("/choice");
+  };
 
   return (
     <Routes>
@@ -39,6 +44,7 @@ function RoutePages() {
           <SignUpSheet
             onClose={() => navigate("/onboarding")}
             onSubmit={() => navigate("/otp")}
+            onSocialAuth={handleSocialAuth}
             onSwitchToSignIn={() => navigate("/signin")}
           />
         }
@@ -51,6 +57,8 @@ function RoutePages() {
         path="/signin"
         element={
           <SignIn
+            onSubmit={() => navigate("/choice")}
+            onSocialAuth={handleSocialAuth}
             onSwitchToSignUp={() => navigate("/signup")}
             onForgotPassword={() => navigate("/forgot-password")}
           />
@@ -70,7 +78,12 @@ function RoutePages() {
       />
       <Route
         path="/report-user"
-        element={<ReportUserFlow onBack={() => navigate(-1)} onClose={() => navigate(-1)} />}
+        element={
+          <ReportUserFlow
+            onBack={() => navigate(-1)}
+            onClose={() => navigate(-1)}
+          />
+        }
       />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

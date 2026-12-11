@@ -517,13 +517,15 @@ input {
 }
 
 .signin-social-icons button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 42px;
   height: 42px;
-  border: 0;
+  padding: 0;
+  border: 1px solid #d1d5db;
   border-radius: 50%;
   background: #f1f5f3;
-  font-size: 17px;
-  font-weight: 700;
   cursor: pointer;
 }
 
