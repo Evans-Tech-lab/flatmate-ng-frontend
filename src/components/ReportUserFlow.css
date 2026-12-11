@@ -1,0 +1,252 @@
+.report-page {
+  position: relative;
+  min-height: 100vh;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.report-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 8px 0 24px;
+}
+
+.report-back-btn {
+  position: absolute;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #eef5f4;
+  color: #00796b;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.report-header-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.report-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.report-intro {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.report-intro h2 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.report-intro p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.report-reasons-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.report-reason-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fafafa;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.report-reason-item input {
+  display: none;
+}
+
+.report-radio-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid #9ca3af;
+  display: inline-block;
+  position: relative;
+}
+
+.report-reason-item.active {
+  border-color: #00796b;
+  background: #f2fbf9;
+}
+
+.report-reason-item.active .report-radio-dot {
+  border-color: #00796b;
+}
+
+.report-reason-item.active .report-radio-dot::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: #00796b;
+}
+
+.report-reason-label {
+  font-size: 0.9rem;
+  color: #374151;
+}
+
+.report-other-input {
+  padding: 13px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.report-other-input:focus {
+  border-color: #00796b;
+}
+
+.report-selected-pill {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #f3f4f6;
+  color: #374151;
+  font-size: 0.875rem;
+  margin-bottom: 14px;
+}
+
+.report-textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  resize: vertical;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.report-textarea:focus {
+  border-color: #00796b;
+}
+
+.report-footer {
+  margin-top: auto;
+  padding-top: 24px;
+  text-align: center;
+}
+
+.report-note {
+  margin: 0 0 14px;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #6b7280;
+}
+
+.btn-report-primary {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 16px;
+  border: none;
+  border-radius: 10px;
+  background: #00796b;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-report-primary:disabled {
+  background: #cde4e1;
+  cursor: not-allowed;
+}
+
+.report-loading-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.82);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+.report-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #e5e7eb;
+  border-top-color: #00796b;
+  border-radius: 50%;
+  animation: reportSpin 0.8s linear infinite;
+}
+
+@keyframes reportSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.report-submitted-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px 0;
+}
+
+.report-success-circle {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  border: 3px solid #00796b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.report-submitted-title {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #00796b;
+}
+
+.report-submitted-desc {
+  margin: 0 0 36px;
+  max-width: 290px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #6b7280;
+}
